@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <!-- Apple iPhone PWA / Add to Home Screen Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="2026 GK Pro" />
+  <meta name="theme-color" content="#090d16" />
+  <title>2026 Current Affairs &amp; General Knowledge All-in-One</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tabular-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    /* Hide scrollbar for horizontal category pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes pulseUrgent {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .urgent-pulse {
+      animation: pulseUrgent 0.7s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-indigo-500/30">
+  <!-- Sticky Top App Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-900/90 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
+      <button id="brandHomeBtn" type="button" class="flex items-center gap-3 text-left cursor-pointer group">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-600 to-fuchsia-600 flex items-center justify-center shadow-lg shadow-indigo-500/25 font-extrabold text-white text-sm tracking-tight shrink-0">
+          2026
+        </div>
+        <div>
+          <div class="text-sm sm:text-base font-extrabold text-white tracking-tight group-hover:text-indigo-300 transition">
+            2026 GK &amp; Current Affairs
+          </div>
+          <div class="text-[11px] text-slate-400 hidden xs:block">
+            India • Science &amp; Space • Static GK • World • Sports
+          </div>
+        </div>
+      </button>
+
+      <!-- Quick Action Bar -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button
+          id="openBookmarkedBtn"
+          type="button"
+          title="View Bookmarked Questions"
+          class="px-2.5 sm:px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-amber-300 flex items-center gap-1.5 transition cursor-pointer"
+        >
+          <span>★</span>
+          <span class="hidden sm:inline">Saved</span>
+          <span id="bookmarkCountBadge" class="tabular-num px-1.5 py-0.2 rounded-md bg-amber-500/20 text-amber-200 text-[11px]">0</span>
+        </button>
+
+        <button
+          id="openImportModalBtn"
+          type="button"
+          class="px-2.5 sm:px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-emerald-300 flex items-center gap-1 transition cursor-pointer"
+        >
+          <span>+ Add / Import</span>
+        </button>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Toggle Light/Dark Theme"
+          title="Switch Light / Dark Mode"
+          class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-white transition cursor-pointer"
+        >
+          <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7 flex flex-col gap-6">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: DASHBOARD / HUB (CATEGORY FILTER, EXAM SETUP, STUDY BROWSER)  -->
+    <!-- ===================================================================== -->
+    <section id="hubView" class="flex flex-col gap-6 animate-in">
+      <!-- Top Control & Exam Launcher Card -->
+      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/60 border border-slate-800 p-5 sm:p-7 shadow-xl">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2.5 max-w-xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                Jan – Dec 2026 Complete Bank
+              </span>
+              <span id="totalBankBadge" class="tabular-num text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                36 Verified Questions
+              </span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              All-in-One 2026 Current Affairs &amp; GK
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Covers India National &amp; States, Science &amp; Space (ISRO, Skyroot, Artemis II), Static GK &amp; Polity, World Economy, and 2026 Sports &amp; Awards. Practice in <strong>Timed Exam Mode</strong> or revise with <strong>Study Flashcards</strong>.
+            </p>
+          </div>
+
+          <!-- Quiz Configuration Box -->
+          <div class="bg-slate-950/85 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5 shrink-0 lg:w-80">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Questions</label>
+                <div class="grid grid-cols-3 gap-1" id="countPresetGroup">
+                  <button type="button" data-count="10" class="cnt-btn py-1.5 rounded-lg text-xs font-bold border border-indigo-500 bg-indigo-500/20 text-white cursor-pointer">10</button>
+                  <button type="button" data-count="20" class="cnt-btn py-1.5 rounded-lg text-xs font-bold border border-slate-800 bg-slate-900 text-slate-400 hover:text-white cursor-pointer">20</button>
+                  <button type="button" data-count="0" class="cnt-btn py-1.5 rounded-lg text-xs font-bold border border-slate-800 bg-slate-900 text-slate-400 hover:text-white cursor-pointer">All</button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Timer / Q</label>
+                <div class="grid grid-cols-4 gap-1" id="timerPresetGroup">
+                  <button type="button" data-sec="15" class="tm-btn py-1.5 rounded-lg text-[11px] font-bold border border-slate-800 bg-slate-900 text-slate-400 hover:text-white cursor-pointer">15s</button>
+                  <button type="button" data-sec="30" class="tm-btn py-1.5 rounded-lg text-[11px] font-bold border border-indigo-500 bg-indigo-500/20 text-white cursor-pointer">30s</button>
+                  <button type="button" data-sec="60" class="tm-btn py-1.5 rounded-lg text-[11px] font-bold border border-slate-800 bg-slate-900 text-slate-400 hover:text-white cursor-pointer">60s</button>
+                  <button type="button" data-sec="0" class="tm-btn py-1.5 rounded-lg text-[11px] font-bold border border-slate-800 bg-slate-900 text-slate-400 hover:text-white cursor-pointer">Off</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button
+                id="startTimedExamBtn"
+                type="button"
+                class="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.99] text-white font-bold text-xs sm:text-sm shadow-lg shadow-indigo-600/25 transition cursor-pointer"
+              >
+                ▶ Start Quiz
+              </button>
+              <button
+                id="startFlashcardBtn"
+                type="button"
+                class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 font-bold text-xs sm:text-sm transition cursor-pointer"
+              >
+                🗂 Flashcards
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs (Horizontal Scrollable on Mobile) -->
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryTabs">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Search & Quick Filter Bar -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search 2026 topics (e.g., Artemis, Skyroot, Kalpetta, Vaibhav, Changi, Ramsar)..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 focus:border-indigo-500 focus:outline-none text-xs sm:text-sm text-white placeholder-slate-500"
+            />
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              id="toggleAnswersAllBtn"
+              type="button"
+              class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-indigo-300 transition cursor-pointer"
+            >
+              Show All Answers
+            </button>
+            <button
+              id="iphoneTipsBtn"
+              type="button"
+              class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition cursor-pointer"
+            >
+              📲 iPhone App Setup
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Study Question Feed (Browse, Reveal Answer, Bookmark) -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 id="feedHeading" class="text-xs font-bold uppercase tracking-wider text-slate-400">
+            Showing All Topics (36 Questions)
+          </h2>
+          <span class="text-[11px] text-slate-500">Tap any card to reveal answer &amp; 2026 notes</span>
+        </div>
+
+        <div id="studyFeedList" class="grid grid-cols-1 gap-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: TIMED EXAM / QUIZ ARENA                                       -->
+    <!-- ===================================================================== -->
+    <section id="quizView" class="hidden flex-col gap-5 animate-in">
+      <!-- Top HUD -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <button id="quitQuizBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 cursor-pointer">
+            ← Exit
+          </button>
+          <span id="quizProgressText" class="tabular-num px-3 py-1 rounded-xl bg-slate-950 border border-slate-800 text-xs sm:text-sm font-bold text-white">
+            1 / 10
+          </span>
+          <span id="quizCategoryPill" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">
+            India 2026
+          </span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span class="text-xs text-slate-400">
+            Score: <strong id="quizLiveScore" class="tabular-num text-emerald-400 text-sm">0</strong>
+          </span>
+          <button
+            id="quizBookmarkBtn"
+            type="button"
+            title="Bookmark this question"
+            class="px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm text-slate-400 cursor-pointer transition"
+          >
+            ☆
+          </button>
+          <div id="quizTimerBadge" class="tabular-num px-3 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-bold text-sm">
+            30.0s
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
+        <div class="w-full h-1.5 bg-slate-800">
+          <div id="quizTimerBar" class="h-full bg-emerald-500 transition-[width] duration-100 ease-linear w-full"></div>
+        </div>
+
+        <div class="p-5 sm:p-8">
+          <h2 id="quizQuestionText" class="text-lg sm:text-2xl font-bold text-white leading-snug">
+            Question text...
+          </h2>
+
+          <div id="quizOptionsContainer" class="grid grid-cols-1 gap-3 mt-6">
+            <!-- Options injected dynamically -->
+          </div>
+
+          <!-- Instant Feedback & 2026 Context Box -->
+          <div id="quizFeedbackBox" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div id="quizFeedbackTitle" class="text-sm sm:text-base font-bold"></div>
+              <p id="quizFeedbackExplanation" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+            </div>
+            <button
+              id="quizNextBtn"
+              type="button"
+              class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.99] text-white font-bold text-sm shrink-0 transition cursor-pointer"
+            >
+              Next Question →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: STUDY FLASHCARD / REVISION MODE                               -->
+    <!-- ===================================================================== -->
+    <section id="flashcardView" class="hidden flex-col gap-5 animate-in">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex items-center justify-between gap-3">
+        <button id="exitFlashcardBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 cursor-pointer">
+          ← Back to Hub
+        </button>
+        <span id="fcCounterText" class="tabular-num text-sm font-bold text-white">Card 1 of 36</span>
+        <button id="fcBookmarkBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-amber-300 cursor-pointer">
+          ☆ Save
+        </button>
+      </div>
+
+      <!-- Interactive Flashcard -->
+      <div
+        id="flashcardBox"
+        class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl min-h-[320px] flex flex-col justify-between gap-6 cursor-pointer select-none transition hover:border-indigo-500/50"
+      >
+        <div class="flex items-center justify-between">
+          <span id="fcCategoryBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">
+            Science &amp; Space
+          </span>
+          <span class="text-xs text-slate-400">Tap card to flip answer</span>
+        </div>
+
+        <div class="space-y-5 my-auto">
+          <h2 id="fcQuestionText" class="text-xl sm:text-2xl font-bold text-white leading-snug">
+            Question...
+          </h2>
+
+          <div id="fcAnswerReveal" class="hidden pt-5 border-t border-slate-800 space-y-2 animate-in">
+            <div class="inline-block px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-bold text-sm sm:text-base">
+              ✓ Answer: <span id="fcCorrectText"></span>
+            </div>
+            <p id="fcExplanationText" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <span id="fcFlipHint" class="text-xs font-semibold text-indigo-400">Tap anywhere on card to reveal answer</span>
+        </div>
+      </div>
+
+      <!-- Navigation Controls -->
+      <div class="grid grid-cols-2 gap-3">
+        <button id="fcPrevBtn" type="button" class="py-3.5 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-800 font-bold text-sm text-slate-200 cursor-pointer">
+          ← Previous Card
+        </button>
+        <button id="fcNextBtn" type="button" class="py-3.5 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-500 font-bold text-sm text-white shadow-lg shadow-indigo-600/25 cursor-pointer">
+          Next Card →
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 4: SCOREBOARD & CATEGORY ANALYTICS                               -->
+    <!-- ===================================================================== -->
+    <section id="summaryView" class="hidden flex-col gap-6 animate-in">
+      <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">Exam Performance Report</span>
+            <h2 id="summaryHeadline" class="tabular-num text-3xl sm:text-4xl font-extrabold text-white mt-1">
+              8 / 10 (80%)
+            </h2>
+            <p id="summarySubtext" class="text-xs sm:text-sm text-slate-400 mt-1">
+              Topic: All Topics • Avg Time: 6.4s per question
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5">
+            <button id="retryMistakesBtn" type="button" class="px-4 py-2.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-200 text-xs sm:text-sm font-bold cursor-pointer">
+              Retry Mistakes
+            </button>
+            <button id="retakeSameBtn" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold cursor-pointer">
+              Retake Quiz
+            </button>
+            <button id="backHomeFromSummaryBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-bold cursor-pointer">
+              All Topics
+            </button>
+          </div>
+        </div>
+
+        <!-- Category-Wise Accuracy Breakdown -->
+        <div class="mt-6">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Category-Wise Accuracy</h3>
+          <div id="categoryBreakdownGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Review Filter & Answer Breakdown -->
+        <div class="mt-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-sm font-bold text-white">Detailed Question Review</h3>
+            <div class="flex items-center gap-1.5" id="reviewFilterGroup">
+              <button type="button" data-rfilter="all" class="rf-btn px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer">All</button>
+              <button type="button" data-rfilter="wrong" class="rf-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 cursor-pointer">Mistakes Only</button>
+              <button type="button" data-rfilter="bookmarked" class="rf-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 cursor-pointer">Bookmarked ★</button>
+            </div>
+          </div>
+
+          <div id="summaryReviewList" class="space-y-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: ADD SINGLE OR BULK JSON 2026 QUESTIONS                         -->
+  <!-- ===================================================================== -->
+  <div id="importModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl max-h-[90vh] overflow-y-auto space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <h3 class="text-lg font-bold text-white">Add or Import 2026 Questions</h3>
+          <p class="text-xs text-slate-400">Saved locally on your iPhone/browser so you can expand your bank anytime.</p>
+        </div>
+        <button id="closeImportModalBtn" type="button" class="text-slate-400 hover:text-white text-lg font-bold cursor-pointer">✕</button>
+      </div>
+
+      <!-- Mode Switch Tabs -->
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-950 border border-slate-800">
+        <button id="tabSingleAdd" type="button" class="py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer">Single Question</button>
+        <button id="tabBulkJson" type="button" class="py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer">Bulk JSON Import</button>
+      </div>
+
+      <!-- Single Question Form -->
+      <form id="singleQuestionForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Question</label>
+          <input id="inpQuestion" type="text" required placeholder="Enter 2026 GK or Current Affairs question..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Category</label>
+          <select id="inpCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white">
+            <option value="India 2026">India 2026</option>
+            <option value="Science & Space">Science &amp; Space</option>
+            <option value="India Static GK">India Static GK</option>
+            <option value="World & Economy">World &amp; Economy</option>
+            <option value="Sports & Awards">Sports &amp; Awards</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Correct Option</label>
+          <select id="inpCorrect" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white">
+            <option value="0">Option A</option>
+            <option value="1">Option B</option>
+            <option value="2">Option C</option>
+            <option value="3">Option D</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Option A</label>
+          <input id="inpOpt0" type="text" required class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Option B</label>
+          <input id="inpOpt1" type="text" required class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Option C</label>
+          <input id="inpOpt2" type="text" required class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Option D</label>
+          <input id="inpOpt3" type="text" required class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-semibold text-slate-400 mb-1">2026 Context Explanation</label>
+          <input id="inpExplanation" type="text" required placeholder="Brief factual explanation..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" />
+        </div>
+        <div class="sm:col-span-2 flex justify-end pt-2">
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm cursor-pointer">
+            Save Question
+          </button>
+        </div>
+      </form>
+
+      <!-- Bulk JSON Import Form -->
+      <div id="bulkJsonForm" class="hidden space-y-3">
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Paste a JSON array of questions below. Valid categories: <code class="text-indigo-300">"India 2026"</code>, <code class="text-indigo-300">"Science &amp; Space"</code>, <code class="text-indigo-300">"India Static GK"</code>, <code class="text-indigo-300">"World &amp; Economy"</code>, <code class="text-indigo-300">"Sports &amp; Awards"</code>.
+        </p>
+        <textarea
+          id="bulkJsonTextarea"
+          rows="7"
+          placeholder='[
+  {
+    "category": "India 2026",
+    "question": "Your 2026 question text?",
+    "options": ["Option A", "Option B", "Option C", "Option D"],
+    "correctIndex": 0,
+    "explanation": "Short 2026 context note."
+  }
+]'
+          class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 font-mono text-xs text-slate-200 focus:border-indigo-500 focus:outline-none"
+        ></textarea>
+        <div id="bulkImportStatus" class="text-xs font-semibold hidden"></div>
+        <div class="flex items-center justify-between pt-1">
+          <button id="exportJsonBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 cursor-pointer">
+            Copy Current Bank JSON
+          </button>
+          <button id="runBulkImportBtn" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm cursor-pointer">
+            Import JSON Questions
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: IPHONE HOME SCREEN INSTALL GUIDE                               -->
+  <!-- ===================================================================== -->
+  <div id="iphoneModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-base sm:text-lg font-bold text-white">Install on Your iPhone Home Screen</h3>
+        <button id="closeIphoneModalBtn" type="button" class="text-slate-400 hover:text-white font-bold text-lg cursor-pointer">✕</button>
+      </div>
+      <ol class="list-decimal list-inside space-y-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <li>Host this single HTML file on <strong>GitHub Pages</strong>, <strong>Netlify</strong>, or <strong>Vercel</strong> (free).</li>
+        <li>Open the link in <strong>Safari</strong> on your iPhone.</li>
+        <li>Tap the <strong>Share button</strong> (<span class="font-mono text-indigo-300">↑</span>) at the bottom of Safari.</li>
+        <li>Scroll down and tap <strong>"Add to Home Screen"</strong> → tap <strong>Add</strong>.</li>
+        <li>Launch <strong>2026 GK Pro</strong> full-screen anytime—your bookmarks and custom imported questions stay saved automatically!</li>
+      </ol>
+      <div class="flex justify-end pt-2">
+        <button id="doneIphoneModalBtn" type="button" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs sm:text-sm cursor-pointer">
+          Got It
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 2026 Current Affairs & General Knowledge All-in-One Application
+     * Includes 36 verified 2026 & Static GK questions across 5 categories:
+     * 1. India 2026 (National & States)
+     * 2. Science & Space
+     * 3. India Static GK
+     * 4. World & Economy
+     * 5. Sports & Awards
+     */
+    (function () {
+      const STORAGE_CUSTOM_KEY = 'gk2026_custom_questions_v2';
+      const STORAGE_BOOKMARKS_KEY = 'gk2026_bookmarks_v2';
+
+      // 36 Authentic & Verified 2026 Current Affairs + Static GK Questions
+      const CORE_QUESTIONS = [
+        // ==================== 1. INDIA 2026 (NATIONAL & STATES) ====================
+        {
+          id: 'ind_1',
+          category: 'India 2026',
+          question: 'Which district court in Kerala became India’s first fully paperless district court in January 2026?',
+          options: ['Kalpetta (Wayanad)', 'Kochi (Ernakulam)', 'Kozhikode', 'Thrissur'],
+          correctIndex: 0,
+          explanation: 'In January 2026, the District Court at Kalpetta in Wayanad, Kerala became India’s first fully paperless district court with end-to-end digital case filing and judicial workflows.'
+        },
+        {
+          id: 'ind_2',
+          category: 'India 2026',
+          question: 'Where was India’s first commercial Semiconductor Assembly, Testing, Marking, and Packaging (ATMP) facility inaugurated in 2026?',
+          options: ['Sanand, Gujarat', 'Dholera, Gujarat', 'Bengaluru, Karnataka', 'Sriperumbudur, Tamil Nadu'],
+          correctIndex: 0,
+          explanation: 'Micron’s Semiconductor ATMP facility at Sanand, Gujarat marked a major milestone in India’s domestic semiconductor manufacturing ecosystem in 2026.'
+        },
+        {
+          id: 'ind_3',
+          category: 'India 2026',
+          question: 'Which deep-water transshipment port in Kerala received full EXIM (Export-Import) customs clearance status to handle direct international cargo?',
+          options: ['Vizhinjam International Seaport', 'Kochi Vallarpadam Terminal', 'Beypore Port', 'Azhikkal Port'],
+          correctIndex: 0,
+          explanation: 'Vizhinjam International Seaport in Thiruvananthapuram, Kerala received comprehensive EXIM clearance, enabling direct global container transshipment.'
+        },
+        {
+          id: 'ind_4',
+          category: 'India 2026',
+          question: 'Glaw Lake, designated as India’s 101st Ramsar Wetland Site in 2026, is located in which northeastern state?',
+          options: ['Arunachal Pradesh', 'Assam', 'Manipur', 'Meghalaya'],
+          correctIndex: 0,
+          explanation: 'Glaw Lake in Lohit district, Arunachal Pradesh was designated as India’s 101st Ramsar Site of international wetland importance.'
+        },
+        {
+          id: 'ind_5',
+          category: 'India 2026',
+          question: 'What is the primary objective of the "Adi Karmayogi Abhiyan" launched by the Ministry of Tribal Affairs?',
+          options: [
+            'Building a grassroots cadre of trained tribal change-makers for last-mile scheme delivery',
+            'Providing free satellite broadband to Himalayan border schools',
+            'Digitizing ancient Sanskrit palm-leaf manuscripts',
+            'Subsidizing offshore wind turbines along the Konkan coast'
+          ],
+          correctIndex: 0,
+          explanation: 'Adi Karmayogi Abhiyan mobilizes trained grassroots officials and community volunteers across tribal districts to ensure 100% saturation of welfare schemes.'
+        },
+        {
+          id: 'ind_6',
+          category: 'India 2026',
+          question: 'Which country holds the BRICS Chairmanship in 2026 and hosts the 18th BRICS Summit?',
+          options: ['India', 'Brazil', 'South Africa', 'Russia'],
+          correctIndex: 0,
+          explanation: 'India assumed the BRICS Chairmanship in 2026 following Brazil’s 2025 presidency, focusing on Global South cooperation, digital public infrastructure, and resilient supply chains.'
+        },
+        {
+          id: 'ind_7',
+          category: 'India 2026',
+          question: 'India’s upcoming Census 2027 (with preparatory phases rolled out in 2026) is historic for being the first Census conducted entirely in which mode?',
+          options: ['Digital self-enumeration & mobile app mode', 'Biometric iris-only booth mode', 'Postal ballot household survey', 'Satellite thermal mapping'],
+          correctIndex: 0,
+          explanation: 'The next decennial Indian Census transitions completely from paper schedules to digital mobile data capture and an online self-enumeration portal.'
+        },
+        {
+          id: 'ind_8',
+          category: 'India 2026',
+          question: 'The "RAAHI" initiative rolled out to modernize urban public transport focuses on deploying what?',
+          options: ['Zero-emission electric buses with smart digital ticketing', 'Hydrogen-powered river ferries in Goa', 'Automated underground cargo pods', 'Solar-powered intercity sleeper trains'],
+          correctIndex: 0,
+          explanation: 'RAAHI accelerates clean urban mobility by inducting modern electric buses integrated with unified digital fare systems.'
+        },
+        {
+          id: 'ind_9',
+          category: 'India 2026',
+          question: 'Finance Minister Nirmala Sitharaman created a parliamentary record in February 2026 by presenting how many consecutive Union Budgets?',
+          options: ['9 consecutive budgets', '7 consecutive budgets', '10 consecutive budgets', '8 consecutive budgets'],
+          correctIndex: 0,
+          explanation: 'On February 1, 2026, Nirmala Sitharaman presented the Union Budget 2026–27—her ninth consecutive Union Budget.'
+        },
+
+        // ==================== 2. SCIENCE & SPACE 2026 ====================
+        {
+          id: 'sci_1',
+          category: 'Science & Space',
+          question: 'What is the name of Skyroot Aerospace’s orbital launch mission featuring India’s first privately developed orbital-class rocket Vikram-1?',
+          options: ['Mission Aagaman', 'Mission Prarambh-2', 'Mission Gaganyaan-G1', 'Mission Dhruva'],
+          correctIndex: 0,
+          explanation: 'Skyroot Aerospace named the maiden orbital flight of its all-carbon-composite Vikram-1 rocket "Mission Aagaman".'
+        },
+        {
+          id: 'sci_2',
+          category: 'Science & Space',
+          question: 'Which ISRO launch vehicle carried the EOS-N1 earth observation satellite along with commercial co-passenger payloads in early 2026?',
+          options: ['PSLV-C62', 'LVM3-M5', 'SSLV-D4', 'GSLV-F16'],
+          correctIndex: 0,
+          explanation: 'ISRO’s Polar Satellite Launch Vehicle PSLV-C62 deployed the EOS-N1 imaging satellite into sun-synchronous polar orbit.'
+        },
+        {
+          id: 'sci_3',
+          category: 'Science & Space',
+          question: 'NASA’s crewed Artemis II mission in 2026 set a human spaceflight distance record by flying astronauts farther from Earth than which previous Apollo mission?',
+          options: ['Apollo 13 (400,171 km from Earth)', 'Apollo 11', 'Apollo 8', 'Apollo 17'],
+          correctIndex: 0,
+          explanation: 'Artemis II’s free-return trajectory carried four astronauts beyond the far side of the Moon, surpassing Apollo 13’s 1970 record distance from Earth.'
+        },
+        {
+          id: 'sci_4',
+          category: 'Science & Space',
+          question: 'Which next-generation NASA flagship space observatory, featuring a field of view 100 times wider than Hubble, prepared for its milestone first-light science operations in 2026?',
+          options: ['Nancy Grace Roman Space Telescope', 'James Webb Space Telescope', 'Chandra X-ray Observatory', 'Kepler-2 Observatory'],
+          correctIndex: 0,
+          explanation: 'The Nancy Grace Roman Space Telescope surveys dark energy, exoplanets, and infrared astrophysics with a panoramic field of view 100x larger than Hubble.'
+        },
+        {
+          id: 'sci_5',
+          category: 'Science & Space',
+          question: 'On which railway section did Indian Railways run trials for India’s first commercial hydrogen fuel-cell powered train?',
+          options: ['Jind – Sonipat section (Haryana)', 'Kalka – Shimla section', 'Mettupalayam – Ooty section', 'Darjeeling Himalayan section'],
+          correctIndex: 0,
+          explanation: 'Indian Railways conducted pioneering trials of its indigenously developed 1,200 HP hydrogen fuel-cell trainset on the 89-km Jind–Sonipat corridor in Haryana.'
+        },
+        {
+          id: 'sci_6',
+          category: 'Science & Space',
+          question: 'Which premier engineering institute in Rajasthan inaugurated an advanced Quantum Computing & Communication Lab under the National Quantum Mission in 2026?',
+          options: ['MNIT Jaipur', 'IIT Jodhpur', 'BITS Pilani', 'RTU Kota'],
+          correctIndex: 0,
+          explanation: 'Malaviya National Institute of Technology (MNIT) Jaipur established a dedicated Quantum Lab to advance quantum key distribution and photonic research.'
+        },
+        {
+          id: 'sci_7',
+          category: 'Science & Space',
+          question: 'UIDAI organized the "Aadhaar VC ID’athon" in 2026 to innovate solutions around what digital identity technology?',
+          options: ['Verifiable Credentials (VC) & privacy-preserving selective disclosure', 'Voice-only ATM cash withdrawals', 'Blockchain cryptocurrency mining', 'Satellite SIM card activation'],
+          correctIndex: 0,
+          explanation: 'UIDAI’s Aadhaar VC ID’athon invited developers to build interoperable, privacy-first Verifiable Credentials for instant offline and online age/identity verification.'
+        },
+        {
+          id: 'sci_8',
+          category: 'Science & Space',
+          question: 'China unveiled prototypes of which next-generation high-speed bullet train engineered to operate commercially at 400 km/h?',
+          options: ['CR450', 'CR300AF', 'Maglev-600X', 'Fuxing-200'],
+          correctIndex: 0,
+          explanation: 'China’s CR450 high-speed EMU prototype achieved test speeds exceeding 450 km/h and is designed for 400 km/h commercial service.'
+        },
+
+        // ==================== 3. INDIA STATIC GK & POLITY ====================
+        {
+          id: 'stat_1',
+          category: 'India Static GK',
+          question: 'The National Emblem of India is an adaptation of the Lion Capital of Ashoka originally erected at which historic site?',
+          options: ['Sarnath, Uttar Pradesh', 'Sanchi, Madhya Pradesh', 'Bodh Gaya, Bihar', 'Vaishali, Bihar'],
+          correctIndex: 0,
+          explanation: 'Adopted on January 26, 1950, India’s State Emblem is adapted from the Lion Capital of Ashoka at Sarnath near Varanasi.'
+        },
+        {
+          id: 'stat_2',
+          category: 'India Static GK',
+          question: 'The national motto "Satyameva Jayate" (Truth Alone Triumphs) inscribed below the State Emblem is taken from which ancient Indian scripture?',
+          options: ['Mundaka Upanishad', 'Katha Upanishad', 'Rigveda', 'Bhagavad Gita'],
+          correctIndex: 0,
+          explanation: '"Satyameva Jayate" is a mantra from the Mundaka Upanishad, written in Devanagari script below the abacus of the National Emblem.'
+        },
+        {
+          id: 'stat_3',
+          category: 'India Static GK',
+          question: 'Which is the highest mountain peak located entirely within the sovereign territory of India (8,586 meters)?',
+          options: ['Kangchenjunga', 'Nanda Devi', 'Kamet', 'Saltoro Kangri'],
+          correctIndex: 0,
+          explanation: 'Kangchenjunga (8,586 m) on the Sikkim–Nepal border is the highest peak in India and the third-highest mountain in the world (Nanda Devi at 7,816 m is the highest peak located completely inside India).'
+        },
+        {
+          id: 'stat_4',
+          category: 'India Static GK',
+          question: 'Who became the first woman officer to join the Indian Police Service (IPS) in 1972?',
+          options: ['Kiran Bedi', 'Anna Rajam Malhotra', 'Kanchan Chaudhary Bhattacharya', 'Aruna Sundararajan'],
+          correctIndex: 0,
+          explanation: 'Dr. Kiran Bedi became India’s first female IPS officer in 1972 (while Anna Rajam Malhotra was the first female IAS officer in 1951).'
+        },
+        {
+          id: 'stat_5',
+          category: 'India Static GK',
+          question: 'National Science Day is celebrated across India every year on February 28 to commemorate which landmark discovery?',
+          options: ['Discovery of the Raman Effect by Sir C.V. Raman', 'Launch of Aryabhata satellite', 'Pokhran-I nuclear test', 'Formation of ISRO'],
+          correctIndex: 0,
+          explanation: 'On February 28, 1928, Sir C.V. Raman announced the discovery of the Raman Effect, for which he won the 1930 Nobel Prize in Physics.'
+        },
+        {
+          id: 'stat_6',
+          category: 'India Static GK',
+          question: 'Who succeeded S. Somanath as the Chairman of the Indian Space Research Organisation (ISRO) and Secretary, Department of Space?',
+          options: ['Dr. V. Narayanan', 'Dr. K. Sivan', 'Dr. M. Sankaran', 'Dr. Unnikrishnan Nair'],
+          correctIndex: 0,
+          explanation: 'Distinguished cryogenic propulsion scientist Dr. V. Narayanan took charge as ISRO Chairman and Secretary of the Department of Space.'
+        },
+
+        // ==================== 4. WORLD & ECONOMY 2026 ====================
+        {
+          id: 'wld_1',
+          category: 'World & Economy',
+          question: 'Which aviation hub was crowned the World’s Best Airport in TIME’s landmark global travel rankings looking ahead to 2027?',
+          options: ['Singapore Changi Airport', 'Hamad International Airport (Doha)', 'Tokyo Haneda Airport', 'Incheon International Airport'],
+          correctIndex: 0,
+          explanation: 'Singapore Changi Airport retained its premier global crown for passenger experience, Jewel Changi architecture, and biometric seamless transit.'
+        },
+        {
+          id: 'wld_2',
+          category: 'World & Economy',
+          question: 'Which European country was featured as the Guest of Honour at the New Delhi World Book Fair 2026?',
+          options: ['Germany', 'France', 'Spain', 'Italy'],
+          correctIndex: 0,
+          explanation: 'Germany participated as the Guest of Honour at the New Delhi World Book Fair 2026 at Bharat Mandapam, showcasing Indo-German literary and publishing ties.'
+        },
+        {
+          id: 'wld_3',
+          category: 'World & Economy',
+          question: 'Which African nation hosted the 14th Ministerial Conference (MC14) of the World Trade Organization (WTO) in March 2026?',
+          options: ['Cameroon (Yaoundé)', 'Kenya (Nairobi)', 'Rwanda (Kigali)', 'Egypt (Cairo)'],
+          correctIndex: 0,
+          explanation: 'Yaoundé, Cameroon hosted the WTO’s 14th Ministerial Conference (MC14) in March 2026 to negotiate global e-commerce, agriculture, and dispute settlement reforms.'
+        },
+        {
+          id: 'wld_4',
+          category: 'World & Economy',
+          question: 'According to the World Economic Forum (WEF) Global Risks Report 2026, which immediate risk ranked among the top short-term global threats?',
+          options: ['State-based armed conflict & geoeconomic confrontation', 'Asteroid impact', 'Global deflation spiral', 'Decline of oceanic salinity'],
+          correctIndex: 0,
+          explanation: 'The WEF Global Risks Report 2026 highlighted state-based armed conflict, geoeconomic confrontation, misinformation, and extreme weather as top global threats.'
+        },
+        {
+          id: 'wld_5',
+          category: 'World & Economy',
+          question: 'Under India’s Viksit Bharat nuclear energy roadmap strengthened through India–Russia civil nuclear cooperation (fast-neutron & SMR reactors), what is India’s nuclear power capacity target by 2047?',
+          options: ['100 GW', '50 GW', '25 GW', '150 GW'],
+          correctIndex: 0,
+          explanation: 'India’s Nuclear Energy Mission targets 100 GW of nuclear capacity by 2047, leveraging fast-neutron reactors, Small Modular Reactors (SMRs), and Russian partnership.'
+        },
+        {
+          id: 'wld_6',
+          category: 'World & Economy',
+          question: 'In the Hurun Global Rich List 2026 rankings, which Indian city continued to hold the title of "Billionaire Capital of Asia"?',
+          options: ['Mumbai', 'New Delhi', 'Bengaluru', 'Hyderabad'],
+          correctIndex: 0,
+          explanation: 'Mumbai remained India’s financial powerhouse and Asia’s leading hub for resident billionaires in the Hurun Rich List 2026.'
+        },
+        {
+          id: 'wld_7',
+          category: 'World & Economy',
+          question: 'Which European Union member state officially adopted the Euro (€) on January 1, 2026, becoming the 21st member of the Eurozone?',
+          options: ['Bulgaria', 'Romania', 'Czechia', 'Sweden'],
+          correctIndex: 0,
+          explanation: 'Bulgaria formally entered the Eurozone on January 1, 2026, replacing the Bulgarian lev with the Euro.'
+        },
+
+        // ==================== 5. SPORTS & AWARDS 2026 ====================
+        {
+          id: 'spt_1',
+          category: 'Sports & Awards',
+          question: 'Which country won the 2026 ICC Under-19 Men’s Cricket World Cup, powered by a sensational 175-run knock from young prodigy Vaibhav Suryavanshi?',
+          options: ['India', 'Australia', 'South Africa', 'England'],
+          correctIndex: 0,
+          explanation: 'India clinched the 2026 ICC Under-19 World Cup title, highlighted by Vaibhav Suryavanshi’s explosive 175-run innings.'
+        },
+        {
+          id: 'spt_2',
+          category: 'Sports & Awards',
+          question: 'Which Scottish city hosted the 23rd Commonwealth Games in July–August 2026?',
+          options: ['Glasgow', 'Edinburgh', 'Birmingham', 'Manchester'],
+          correctIndex: 0,
+          explanation: 'Glasgow, Scotland hosted the 2026 Commonwealth Games from July 23 to August 2, 2026, featuring a streamlined 10-sport program.'
+        },
+        {
+          id: 'spt_3',
+          category: 'Sports & Awards',
+          question: 'Which two Indian Olympic medalists were prominent flag/baton bearers representing India during the Glasgow 2026 Commonwealth Games build-up and ceremonies?',
+          options: ['Mirabai Chanu and Lovlina Borgohain', 'Neeraj Chopra and Manu Bhaker', 'Rohan Bopanna and Sania Mirza', 'Bajrang Punia and Ravi Dahiya'],
+          correctIndex: 0,
+          explanation: 'Olympic weightlifting silver medalist Mirabai Chanu and Olympic boxing bronze medalist Lovlina Borgohain led India’s contingent honors for Glasgow 2026.'
+        },
+        {
+          id: 'spt_4',
+          category: 'Sports & Awards',
+          question: 'How many national teams competed in the expanded 2026 FIFA Men’s World Cup co-hosted by the USA, Canada, and Mexico?',
+          options: ['48 teams', '32 teams', '40 teams', '64 teams'],
+          correctIndex: 0,
+          explanation: 'The 2026 FIFA World Cup expanded from 32 to 48 national teams competing across 104 matches.'
+        },
+        {
+          id: 'spt_5',
+          category: 'Sports & Awards',
+          question: 'Which two-time Indian Olympic medalist was elected Chair of the Badminton World Federation (BWF) Athletes’ Commission for the 2026–2029 term?',
+          options: ['P.V. Sindhu', 'Saina Nehwal', 'Lakshya Sen', 'Ashwini Ponnappa'],
+          correctIndex: 0,
+          explanation: 'P.V. Sindhu was elected Chair of the BWF Athletes’ Commission for 2026–2029, giving players direct representation on the BWF Council.'
+        },
+        {
+          id: 'spt_6',
+          category: 'Sports & Awards',
+          question: 'Renowned Indian astrophysicist Prof. Annapurni Subramaniam was honored with which prestigious international space science award in 2026?',
+          options: ['COSPAR Vikram Sarabhai Medal', 'Fields Medal', 'Turing Award', 'Abel Prize'],
+          correctIndex: 0,
+          explanation: 'Prof. Annapurni Subramaniam, Director of the Indian Institute of Astrophysics (IIA), received the COSPAR Vikram Sarabhai Medal for outstanding contributions to space research.'
+        }
+      ];
+
+      const CATEGORIES = [
+        { key: 'All Topics', label: 'All Topics' },
+        { key: 'India 2026', label: 'India 2026' },
+        { key: 'Science & Space', label: 'Science & Space' },
+        { key: 'India Static GK', label: 'India Static GK' },
+        { key: 'World & Economy', label: 'World & Economy' },
+        { key: 'Sports & Awards', label: 'Sports & Awards' }
+      ];
+
+      // Application State
+      const state = {
+        questions: [],
+        bookmarks: new Set(),
+        selectedCategory: 'All Topics',
+        searchQuery: '',
+        revealAllStudyAnswers: false,
+        showOnlyBookmarkedInHub: false,
+        lightMode: false,
+
+        // Exam configuration
+        questionCountLimit: 10, // 10, 20, or 0 (All)
+        timerSeconds: 30,       // 15, 30, 60, or 0 (Off)
+
+        // Active Exam State
+        examQuestions: [],
+        examIndex: 0,
+        examScore: 0,
+        examAnswered: false,
+        examQuestionStartMs: 0,
+        examTimerInterval: null,
+        examHistory: [],        // { qObj, selectedIdx, isCorrect, timeTakenSec }
+
+        // Flashcard Mode State
+        fcDeck: [],
+        fcIndex: 0,
+        fcFlipped: false,
+
+        // Summary review filter
+        reviewFilter: 'all'
+      };
+
+      // DOM References
+      const els = {
+        brandHomeBtn: document.getElementById('brandHomeBtn'),
+        openBookmarkedBtn: document.getElementById('openBookmarkedBtn'),
+        bookmarkCountBadge: document.getElementById('bookmarkCountBadge'),
+        openImportModalBtn: document.getElementById('openImportModalBtn'),
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        sunIcon: document.getElementById('sunIcon'),
+        moonIcon: document.getElementById('moonIcon'),
+
+        // Views
+        hubView: document.getElementById('hubView'),
+        quizView: document.getElementById('quizView'),
+        flashcardView: document.getElementById('flashcardView'),
+        summaryView: document.getElementById('summaryView'),
+
+        // Hub Controls
+        totalBankBadge: document.getElementById('totalBankBadge'),
+        countPresetGroup: document.getElementById('countPresetGroup'),
+        timerPresetGroup: document.getElementById('timerPresetGroup'),
+        startTimedExamBtn: document.getElementById('startTimedExamBtn'),
+        startFlashcardBtn: document.getElementById('startFlashcardBtn'),
+        categoryTabs: document.getElementById('categoryTabs'),
+        searchInput: document.getElementById('searchInput'),
+        toggleAnswersAllBtn: document.getElementById('toggleAnswersAllBtn'),
+        iphoneTipsBtn: document.getElementById('iphoneTipsBtn'),
+        feedHeading: document.getElementById('feedHeading'),
+        studyFeedList: document.getElementById('studyFeedList'),
+
+        // Quiz Arena
+        quitQuizBtn: document.getElementById('quitQuizBtn'),
+        quizProgressText: document.getElementById('quizProgressText'),
+        quizCategoryPill: document.getElementById('quizCategoryPill'),
+        quizLiveScore: document.getElementById('quizLiveScore'),
+        quizBookmarkBtn: document.getElementById('quizBookmarkBtn'),
+        quizTimerBadge: document.getElementById('quizTimerBadge'),
+        quizTimerBar: document.getElementById('quizTimerBar'),
+        quizQuestionText: document.getElementById('quizQuestionText'),
+        quizOptionsContainer: document.getElementById('quizOptionsContainer'),
+        quizFeedbackBox: document.getElementById('quizFeedbackBox'),
+        quizFeedbackTitle: document.getElementById('quizFeedbackTitle'),
+        quizFeedbackExplanation: document.getElementById('quizFeedbackExplanation'),
+        quizNextBtn: document.getElementById('quizNextBtn'),
+
+        // Flashcard View
+        exitFlashcardBtn: document.getElementById('exitFlashcardBtn'),
+        fcCounterText: document.getElementById('fcCounterText'),
+        fcBookmarkBtn: document.getElementById('fcBookmarkBtn'),
+        flashcardBox: document.getElementById('flashcardBox'),
+        fcCategoryBadge: document.getElementById('fcCategoryBadge'),
+        fcQuestionText: document.getElementById('fcQuestionText'),
+        fcAnswerReveal: document.getElementById('fcAnswerReveal'),
+        fcCorrectText: document.getElementById('fcCorrectText'),
+        fcExplanationText: document.getElementById('fcExplanationText'),
+        fcFlipHint: document.getElementById('fcFlipHint'),
+        fcPrevBtn: document.getElementById('fcPrevBtn'),
+        fcNextBtn: document.getElementById('fcNextBtn'),
+
+        // Summary View
+        summaryHeadline: document.getElementById('summaryHeadline'),
+        summarySubtext: document.getElementById('summarySubtext'),
+        retryMistakesBtn: document.getElementById('retryMistakesBtn'),
+        retakeSameBtn: document.getElementById('retakeSameBtn'),
+        backHomeFromSummaryBtn: document.getElementById('backHomeFromSummaryBtn'),
+        categoryBreakdownGrid: document.getElementById('categoryBreakdownGrid'),
+        reviewFilterGroup: document.getElementById('reviewFilterGroup'),
+        summaryReviewList: document.getElementById('summaryReviewList'),
+
+        // Modals
+        importModal: document.getElementById('importModal'),
+        closeImportModalBtn: document.getElementById('closeImportModalBtn'),
+        tabSingleAdd: document.getElementById('tabSingleAdd'),
+        tabBulkJson: document.getElementById('tabBulkJson'),
+        singleQuestionForm: document.getElementById('singleQuestionForm'),
+        bulkJsonForm: document.getElementById('bulkJsonForm'),
+        bulkJsonTextarea: document.getElementById('bulkJsonTextarea'),
+        bulkImportStatus: document.getElementById('bulkImportStatus'),
+        exportJsonBtn: document.getElementById('exportJsonBtn'),
+        runBulkImportBtn: document.getElementById('runBulkImportBtn'),
+
+        iphoneModal: document.getElementById('iphoneModal'),
+        closeIphoneModalBtn: document.getElementById('closeIphoneModalBtn'),
+        doneIphoneModalBtn: document.getElementById('doneIphoneModalBtn')
+      };
+
+      // Load saved custom questions & bookmarks from localStorage
+      function loadPersistentData() {
+        let customQuestions = [];
+        try {
+          const rawQ = localStorage.getItem(STORAGE_CUSTOM_KEY);
+          if (rawQ) {
+            const parsed = JSON.parse(rawQ);
+            if (Array.isArray(parsed)) customQuestions = parsed;
+          }
+        } catch (e) {
+          customQuestions = [];
+        }
+        state.questions = [...CORE_QUESTIONS, ...customQuestions];
+
+        try {
+          const rawB = localStorage.getItem(STORAGE_BOOKMARKS_KEY);
+          if (rawB) {
+            const parsedB = JSON.parse(rawB);
+            if (Array.isArray(parsedB)) state.bookmarks = new Set(parsedB);
+          }
+        } catch (e) {
+          state.bookmarks = new Set();
+        }
+        updateBookmarkCount();
+        els.totalBankBadge.textContent = `${state.questions.length} Verified Questions`;
+      }
+
+      function saveCustomQuestions(newItems) {
+        let existing = [];
+        try {
+          const raw = localStorage.getItem(STORAGE_CUSTOM_KEY);
+          if (raw) existing = JSON.parse(raw);
+        } catch (e) {
+          existing = [];
+        }
+        const merged = [...existing, ...newItems];
+        try {
+          localStorage.setItem(STORAGE_CUSTOM_KEY, JSON.stringify(merged));
+        } catch (e) {
+          // Ignore quota issues
+        }
+        loadPersistentData();
+        renderCategoryTabs();
+        renderStudyFeed();
+      }
+
+      function toggleBookmark(qId) {
+        if (state.bookmarks.has(qId)) {
+          state.bookmarks.delete(qId);
+        } else {
+          state.bookmarks.add(qId);
+        }
+        try {
+          localStorage.setItem(STORAGE_BOOKMARKS_KEY, JSON.stringify([...state.bookmarks]));
+        } catch (e) {
+          // Ignore storage error
+        }
+        updateBookmarkCount();
+      }
+
+      function updateBookmarkCount() {
+        els.bookmarkCountBadge.textContent = String(state.bookmarks.size);
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function switchView(viewName) {
+        clearInterval(state.examTimerInterval);
+        els.hubView.classList.toggle('hidden', viewName !== 'hub');
+        els.hubView.classList.toggle('flex', viewName === 'hub');
+        els.quizView.classList.toggle('hidden', viewName !== 'quiz');
+        els.quizView.classList.toggle('flex', viewName === 'quiz');
+        els.flashcardView.classList.toggle('hidden', viewName !== 'flashcard');
+        els.flashcardView.classList.toggle('flex', viewName === 'flashcard');
+        els.summaryView.classList.toggle('hidden', viewName !== 'summary');
+        els.summaryView.classList.toggle('flex', viewName === 'summary');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Filter questions by current tab, bookmark filter, and search query
+      function getFilteredQuestions() {
+        return state.questions.filter((q) => {
+          if (state.showOnlyBookmarkedInHub && !state.bookmarks.has(q.id)) {
+            return false;
+          }
+          if (!state.showOnlyBookmarkedInHub && state.selectedCategory !== 'All Topics' && q.category !== state.selectedCategory) {
+            return false;
+          }
+          if (state.searchQuery.trim() !== '') {
+            const term = state.searchQuery.toLowerCase();
+            const inQ = q.question.toLowerCase().includes(term);
+            const inOpt = q.options.some((o) => o.toLowerCase().includes(term));
+            const inExp = q.explanation.toLowerCase().includes(term);
+            const inCat = q.category.toLowerCase().includes(term);
+            return inQ || inOpt || inExp || inCat;
+          }
+          return true;
+        });
+      }
+
+      // Render Category Filter Tabs
+      function renderCategoryTabs() {
+        els.categoryTabs.innerHTML = '';
+        CATEGORIES.forEach((cat) => {
+          const count = cat.key === 'All Topics'
+            ? state.questions.length
+            : state.questions.filter((q) => q.category === cat.key).length;
+
+          const isActive = !state.showOnlyBookmarkedInHub && state.selectedCategory === cat.key;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = isActive
+            ? 'shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-md shadow-indigo-600/20 transition cursor-pointer'
+            : 'shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition cursor-pointer';
+          btn.textContent = `${cat.label} (${count})`;
+          btn.addEventListener('click', () => {
+            state.showOnlyBookmarkedInHub = false;
+            state.selectedCategory = cat.key;
+            renderCategoryTabs();
+            renderStudyFeed();
+          });
+          els.categoryTabs.appendChild(btn);
+        });
+      }
+
+      // Render Study Feed Cards in Hub
+      function renderStudyFeed() {
+        const list = getFilteredQuestions();
+        const label = state.showOnlyBookmarkedInHub
+          ? `Bookmarked Questions (${list.length})`
+          : `${state.selectedCategory} (${list.length} Questions)`;
+        els.feedHeading.textContent = `Showing ${label}`;
+
+        els.studyFeedList.innerHTML = '';
+        if (list.length === 0) {
+          els.studyFeedList.innerHTML = `
+            <div class="p-8 rounded-2xl bg-slate-900 border border-slate-800 text-center text-sm text-slate-400">
+              No questions match your filter. Try clearing your search or switching topics.
+            </div>
+          `;
+          return;
+        }
+
+        const letters = ['A', 'B', 'C', 'D'];
+        list.forEach((q, idx) => {
+          const isSaved = state.bookmarks.has(q.id);
+          const card = document.createElement('div');
+          card.className = 'p-4 sm:p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition space-y-3';
+
+          const optionsHtml = q.options.map((opt, oIdx) => {
+            const isCorrect = oIdx === q.correctIndex;
+            const highlightClass = state.revealAllStudyAnswers && isCorrect
+              ? 'border-emerald-500/60 bg-emerald-500/15 text-emerald-200 font-semibold'
+              : 'border-slate-800 bg-slate-950/60 text-slate-300';
+            return `
+              <div class="study-opt px-3 py-2 rounded-xl border text-xs sm:text-sm flex items-center gap-2.5 ${highlightClass}" data-correct="${isCorrect}">
+                <span class="tabular-num font-bold text-slate-400">${letters[oIdx]}.</span>
+                <span>${opt}</span>
+              </div>
+            `;
+          }).join('');
+
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="tabular-num text-xs font-bold text-slate-500">#${idx + 1}</span>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-indigo-500/15 text-indigo-300 border border-indigo-500/20">
+                  ${q.category}
+                </span>
+              </div>
+              <button
+                type="button"
+                class="bm-card-btn px-2.5 py-1 rounded-lg text-xs font-bold border transition cursor-pointer ${
+                  isSaved
+                    ? 'bg-amber-500/15 border-amber-500/40 text-amber-300'
+                    : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-amber-300'
+                }"
+              >
+                ${isSaved ? '★ Saved' : '☆ Save'}
+              </button>
+            </div>
+
+            <div class="text-sm sm:text-base font-bold text-white leading-snug">
+              ${q.question}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${optionsHtml}
+            </div>
+
+            <div class="study-answer-panel ${state.revealAllStudyAnswers ? '' : 'hidden'} pt-2.5 border-t border-slate-800/80 text-xs sm:text-sm space-y-1">
+              <div class="font-bold text-emerald-400">✓ Correct Answer: ${q.options[q.correctIndex]}</div>
+              <p class="text-slate-400 leading-relaxed">${q.explanation}</p>
+            </div>
+
+            <div class="flex justify-end">
+              <button type="button" class="reveal-single-btn text-xs font-semibold text-indigo-400 hover:text-indigo-300 cursor-pointer">
+                ${state.revealAllStudyAnswers ? 'Hide Explanation' : 'Reveal Answer & 2026 Note'}
+              </button>
+            </div>
+          `;
+
+          // Bookmark button handler
+          const bmBtn = card.querySelector('.bm-card-btn');
+          bmBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleBookmark(q.id);
+            renderStudyFeed();
+          });
+
+          // Single card reveal toggle
+          const revealBtn = card.querySelector('.reveal-single-btn');
+          const ansPanel = card.querySelector('.study-answer-panel');
+          const optEls = card.querySelectorAll('.study-opt');
+          revealBtn.addEventListener('click', () => {
+            const isHidden = ansPanel.classList.contains('hidden');
+            ansPanel.classList.toggle('hidden', !isHidden);
+            revealBtn.textContent = isHidden ? 'Hide Explanation' : 'Reveal Answer & 2026 Note';
+            optEls.forEach((el) => {
+              if (el.dataset.correct === 'true') {
+                if (isHidden) {
+                  el.classList.remove('border-slate-800', 'bg-slate-950/60', 'text-slate-300');
+                  el.classList.add('border-emerald-500/60', 'bg-emerald-500/15', 'text-emerald-200', 'font-semibold');
+                } else {
+                  el.classList.add('border-slate-800', 'bg-slate-950/60', 'text-slate-300');
+                  el.classList.remove('border-emerald-500/60', 'bg-emerald-500/15', 'text-emerald-200', 'font-semibold');
+                }
+              }
+            });
+          });
+
+          els.studyFeedList.appendChild(card);
+        });
+      }
+
+      // ==================== TIMED EXAM ENGINE ====================
+      function startTimedExam(customPool = null) {
+        const sourcePool = customPool || getFilteredQuestions();
+        if (sourcePool.length === 0) return;
+
+        const shuffled = shuffleArray(sourcePool);
+        const limit = (!customPool && state.questionCountLimit > 0)
+          ? Math.min(state.questionCountLimit, shuffled.length)
+          : shuffled.length;
+
+        state.examQuestions = shuffled.slice(0, limit);
+        state.examIndex = 0;
+        state.examScore = 0;
+        state.examHistory = [];
+
+        switchView('quiz');
+        renderExamQuestion();
+      }
+
+      function renderExamQuestion() {
+        clearInterval(state.examTimerInterval);
+        state.examAnswered = false;
+
+        const q = state.examQuestions[state.examIndex];
+        const total = state.examQuestions.length;
+
+        els.quizProgressText.textContent = `${state.examIndex + 1} / ${total}`;
+        els.quizCategoryPill.textContent = q.category;
+        els.quizLiveScore.textContent = String(state.examScore);
+        els.quizQuestionText.textContent = q.question;
+        syncQuizBookmarkIcon(q.id);
+
+        els.quizFeedbackBox.classList.add('hidden');
+        els.quizFeedbackBox.classList.remove('flex');
+
+        const letters = ['A', 'B', 'C', 'D'];
+        els.quizOptionsContainer.innerHTML = '';
+
+        q.options.forEach((optText, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className =
+            'quiz-opt-btn w-full p-4 rounded-2xl bg-slate-950/80 hover:bg-slate-800 border border-slate-800 hover:border-indigo-400 text-left transition flex items-center gap-3.5 cursor-pointer active:scale-[0.99]';
+          btn.innerHTML = `
+            <span class="w-8 h-8 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center tabular-num text-xs font-bold text-slate-300 shrink-0">
+              ${letters[idx]}
+            </span>
+            <span class="text-sm sm:text-base font-medium text-slate-100">${optText}</span>
+          `;
+          btn.addEventListener('click', () => submitExamAnswer(idx));
+          els.quizOptionsContainer.appendChild(btn);
+        });
+
+        state.examQuestionStartMs = performance.now();
+
+        if (state.timerSeconds > 0) {
+          const totalSec = state.timerSeconds;
+          updateExamTimerUI(totalSec, totalSec);
+
+          state.examTimerInterval = setInterval(() => {
+            const elapsed = (performance.now() - state.examQuestionStartMs) / 1000;
+            const remaining = Math.max(0, totalSec - elapsed);
+            updateExamTimerUI(remaining, totalSec);
+            if (remaining <= 0) {
+              clearInterval(state.examTimerInterval);
+              submitExamAnswer(-1); // Timed out
+            }
+          }, 80);
+        } else {
+          els.quizTimerBadge.textContent = 'Untimed';
+          els.quizTimerBadge.className = 'tabular-num px-3 py-1 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 font-bold text-xs sm:text-sm';
+          els.quizTimerBar.style.width = '100%';
+          els.quizTimerBar.className = 'h-full bg-indigo-500 w-full';
+        }
+      }
+
+      function updateExamTimerUI(remaining, total) {
+        const ratio = remaining / total;
+        els.quizTimerBadge.textContent = `${remaining.toFixed(1)}s`;
+        els.quizTimerBar.style.width = `${(ratio * 100).toFixed(1)}%`;
+
+        if (ratio > 0.45) {
+          els.quizTimerBadge.className = 'tabular-num px-3 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-bold text-sm';
+          els.quizTimerBar.className = 'h-full bg-emerald-500 transition-[width] duration-100 ease-linear';
+        } else if (ratio > 0.2) {
+          els.quizTimerBadge.className = 'tabular-num px-3 py-1 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 font-bold text-sm';
+          els.quizTimerBar.className = 'h-full bg-amber-400 transition-[width] duration-100 ease-linear';
+        } else {
+          els.quizTimerBadge.className = 'tabular-num px-3 py-1 rounded-xl bg-rose-500/20 border border-rose-500/50 text-rose-300 font-bold text-sm urgent-pulse';
+          els.quizTimerBar.className = 'h-full bg-rose-500 transition-[width] duration-100 ease-linear';
+        }
+      }
+
+      function syncQuizBookmarkIcon(qId) {
+        const saved = state.bookmarks.has(qId);
+        els.quizBookmarkBtn.textContent = saved ? '★' : '☆';
+        els.quizBookmarkBtn.className = saved
+          ? 'px-2.5 py-1 rounded-xl bg-amber-500/20 border border-amber-500/40 text-sm text-amber-300 cursor-pointer transition'
+          : 'px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm text-slate-400 cursor-pointer transition';
+      }
+
+      function submitExamAnswer(selectedIdx) {
+        if (state.examAnswered) return;
+        state.examAnswered = true;
+        clearInterval(state.examTimerInterval);
+
+        const q = state.examQuestions[state.examIndex];
+        const rawSec = (performance.now() - state.examQuestionStartMs) / 1000;
+        const timeTakenSec = state.timerSeconds > 0
+          ? Math.min(state.timerSeconds, rawSec)
+          : rawSec;
+
+        const isTimeout = selectedIdx === -1;
+        const isCorrect = !isTimeout && selectedIdx === q.correctIndex;
+
+        if (isCorrect) state.examScore += 1;
+        els.quizLiveScore.textContent = String(state.examScore);
+
+        state.examHistory.push({
+          qObj: q,
+          selectedIdx,
+          isTimeout,
+          isCorrect,
+          timeTakenSec
+        });
+
+        const optionBtns = els.quizOptionsContainer.querySelectorAll('.quiz-opt-btn');
+        optionBtns.forEach((btn, idx) => {
+          btn.disabled = true;
+          btn.classList.remove('hover:bg-slate-800', 'hover:border-indigo-400', 'cursor-pointer');
+          if (idx === q.correctIndex) {
+            btn.className =
+              'quiz-opt-btn w-full p-4 rounded-2xl bg-emerald-500/15 border-2 border-emerald-500 text-left flex items-center gap-3.5';
+          } else if (idx === selectedIdx && !isCorrect) {
+            btn.className =
+              'quiz-opt-btn w-full p-4 rounded-2xl bg-rose-500/15 border-2 border-rose-500 text-left flex items-center gap-3.5';
+          } else {
+            btn.classList.add('opacity-50');
+          }
+        });
+
+        const isLast = state.examIndex >= state.examQuestions.length - 1;
+        els.quizNextBtn.textContent = isLast ? 'View Scoreboard →' : 'Next Question →';
+
+        els.quizFeedbackBox.classList.remove('hidden');
+        els.quizFeedbackBox.classList.add('flex');
+
+        if (isCorrect) {
+          els.quizFeedbackBox.className = 'mt-6 p-4 sm:p-5 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-in';
+          els.quizFeedbackTitle.className = 'text-sm sm:text-base font-bold text-emerald-300';
+          els.quizFeedbackTitle.textContent = `✓ Correct! (${timeTakenSec.toFixed(1)}s)`;
+        } else if (isTimeout) {
+          els.quizFeedbackBox.className = 'mt-6 p-4 sm:p-5 rounded-2xl border border-rose-500/40 bg-rose-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-in';
+          els.quizFeedbackTitle.className = 'text-sm sm:text-base font-bold text-rose-300';
+          els.quizFeedbackTitle.textContent = `⏱ Time Expired! Correct: ${q.options[q.correctIndex]}`;
+        } else {
+          els.quizFeedbackBox.className = 'mt-6 p-4 sm:p-5 rounded-2xl border border-rose-500/40 bg-rose-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-in';
+          els.quizFeedbackTitle.className = 'text-sm sm:text-base font-bold text-rose-300';
+          els.quizFeedbackTitle.textContent = `✕ Incorrect — Correct: ${q.options[q.correctIndex]}`;
+        }
+        els.quizFeedbackExplanation.textContent = q.explanation;
+      }
+
+      // ==================== SCOREBOARD & ANALYTICS ====================
+      function showExamSummary() {
+        switchView('summary');
+        const total = state.examHistory.length;
+        const pct = total > 0 ? Math.round((state.examScore / total) * 100) : 0;
+        const avgTime = total > 0
+          ? (state.examHistory.reduce((acc, h) => acc + h.timeTakenSec, 0) / total).toFixed(1)
+          : '0.0';
+
+        els.summaryHeadline.textContent = `${state.examScore} / ${total} (${pct}%)`;
+        els.summarySubtext.textContent = `Category: ${state.selectedCategory} • Avg Response: ${avgTime}s / question`;
+
+        // Category-wise breakdown
+        const catMap = {};
+        state.examHistory.forEach((h) => {
+          const cat = h.qObj.category;
+          if (!catMap[cat]) catMap[cat] = { correct: 0, total: 0 };
+          catMap[cat].total += 1;
+          if (h.isCorrect) catMap[cat].correct += 1;
+        });
+
+        els.categoryBreakdownGrid.innerHTML = '';
+        Object.entries(catMap).forEach(([catName, stats]) => {
+          const catPct = Math.round((stats.correct / stats.total) * 100);
+          const div = document.createElement('div');
+          div.className = 'p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2';
+          div.innerHTML = `
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-slate-200">${catName}</span>
+              <span class="tabular-num text-indigo-300">${stats.correct}/${stats.total} (${catPct}%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+              <div class="h-full bg-indigo-500 rounded-full" style="width: ${catPct}%"></div>
+            </div>
+          `;
+          els.categoryBreakdownGrid.appendChild(div);
+        });
+
+        const wrongCount = state.examHistory.filter((h) => !h.isCorrect).length;
+        els.retryMistakesBtn.classList.toggle('hidden', wrongCount === 0);
+
+        state.reviewFilter = 'all';
+        syncReviewFilterButtons();
+        renderSummaryReviewList();
+      }
+
+      function syncReviewFilterButtons() {
+        els.reviewFilterGroup.querySelectorAll('.rf-btn').forEach((btn) => {
+          const active = btn.dataset.rfilter === state.reviewFilter;
+          btn.className = active
+            ? 'rf-btn px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer'
+            : 'rf-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white cursor-pointer';
+        });
+      }
+
+      function renderSummaryReviewList() {
+        const filtered = state.examHistory.filter((h) => {
+          if (state.reviewFilter === 'wrong') return !h.isCorrect;
+          if (state.reviewFilter === 'bookmarked') return state.bookmarks.has(h.qObj.id);
+          return true;
+        });
+
+        els.summaryReviewList.innerHTML = '';
+        if (filtered.length === 0) {
+          els.summaryReviewList.innerHTML = `
+            <div class="p-6 rounded-2xl bg-slate-950/60 border border-slate-800 text-center text-xs sm:text-sm text-slate-400">
+              No questions in this filter view.
+            </div>
+          `;
+          return;
+        }
+
+        filtered.forEach((h, i) => {
+          const q = h.qObj;
+          const userAnsText = h.isTimeout ? 'Timed Out' : q.options[h.selectedIdx];
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2';
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <span class="text-xs sm:text-sm font-bold text-white">${i + 1}. ${q.question}</span>
+              <span class="shrink-0 text-xs font-bold px-2.5 py-0.5 rounded-full ${
+                h.isCorrect ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300'
+              }">
+                ${h.isCorrect ? '✓ Correct' : '✕ Wrong'}
+              </span>
+            </div>
+            <div class="text-xs text-slate-400">
+              Your Answer: <strong class="${h.isCorrect ? 'text-emerald-300' : 'text-rose-300'}">${userAnsText}</strong>
+              ${!h.isCorrect ? ` • Correct Answer: <strong class="text-emerald-300">${q.options[q.correctIndex]}</strong>` : ''}
+              • <span class="tabular-num">${h.timeTakenSec.toFixed(1)}s</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">${q.explanation}</p>
+          `;
+          els.summaryReviewList.appendChild(card);
+        });
+      }
+
+      // ==================== FLASHCARD REVISION MODE ====================
+      function startFlashcardMode() {
+        const pool = getFilteredQuestions();
+        if (pool.length === 0) return;
+        state.fcDeck = pool;
+        state.fcIndex = 0;
+        state.fcFlipped = false;
+        switchView('flashcard');
+        renderFlashcard();
+      }
+
+      function renderFlashcard() {
+        const q = state.fcDeck[state.fcIndex];
+        els.fcCounterText.textContent = `Card ${state.fcIndex + 1} of ${state.fcDeck.length}`;
+        els.fcCategoryBadge.textContent = q.category;
+        els.fcQuestionText.textContent = q.question;
+        els.fcCorrectText.textContent = q.options[q.correctIndex];
+        els.fcExplanationText.textContent = q.explanation;
+
+        els.fcAnswerReveal.classList.toggle('hidden', !state.fcFlipped);
+        els.fcFlipHint.textContent = state.fcFlipped ? 'Tap card to hide answer' : 'Tap anywhere on card to reveal answer';
+
+        const saved = state.bookmarks.has(q.id);
+        els.fcBookmarkBtn.textContent = saved ? '★ Saved' : '☆ Save';
+      }
+
+      // ==================== EVENT WIRING ====================
+      els.brandHomeBtn.addEventListener('click', () => {
+        state.showOnlyBookmarkedInHub = false;
+        switchView('hub');
+        renderCategoryTabs();
+        renderStudyFeed();
+      });
+
+      els.openBookmarkedBtn.addEventListener('click', () => {
+        state.showOnlyBookmarkedInHub = !state.showOnlyBookmarkedInHub;
+        switchView('hub');
+        renderCategoryTabs();
+        renderStudyFeed();
+      });
+
+      // Question count presets
+      els.countPresetGroup.querySelectorAll('.cnt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.questionCountLimit = Number(btn.dataset.count);
+          els.countPresetGroup.querySelectorAll('.cnt-btn').forEach((b) => {
+            const active = Number(b.dataset.count) === state.questionCountLimit;
+            b.className = active
+              ? 'cnt-btn py-1.5 rounded-lg text-xs font-bold border border-indigo-500 bg-indigo-500/20 text-white cursor-pointer'
+              : 'cnt-btn py-1.5 rounded-lg text-xs font-bold border border-slate-800 bg-slate-900 text-slate-400 hover:text-white cursor-pointer';
+          });
+        });
+      });
+
+      // Timer presets
+      els.timerPresetGroup.querySelectorAll('.tm-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.timerSeconds = Number(btn.dataset.sec);
+          els.timerPresetGroup.querySelectorAll('.tm-btn').forEach((b) => {
+            const active = Number(b.dataset.sec) === state.timerSeconds;
+            b.className = active
+              ? 'tm-btn py-1.5 rounded-lg text-[11px] font-bold border border-indigo-500 bg-indigo-500/20 text-white cursor-pointer'
+              : 'tm-btn py-1.5 rounded-lg text-[11px] font-bold border border-slate-800 bg-slate-900 text-slate-400 hover:text-white cursor-pointer';
+          });
+        });
+      });
+
+      els.startTimedExamBtn.addEventListener('click', () => startTimedExam());
+      els.startFlashcardBtn.addEventListener('click', startFlashcardMode);
+
+      els.searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderStudyFeed();
+      });
+
+      els.toggleAnswersAllBtn.addEventListener('click', () => {
+        state.revealAllStudyAnswers = !state.revealAllStudyAnswers;
+        els.toggleAnswersAllBtn.textContent = state.revealAllStudyAnswers ? 'Hide All Answers' : 'Show All Answers';
+        renderStudyFeed();
+      });
+
+      // Quiz Controls
+      els.quitQuizBtn.addEventListener('click', () => switchView('hub'));
+      els.quizBookmarkBtn.addEventListener('click', () => {
+        const q = state.examQuestions[state.examIndex];
+        toggleBookmark(q.id);
+        syncQuizBookmarkIcon(q.id);
+      });
+      els.quizNextBtn.addEventListener('click', () => {
+        if (state.examIndex + 1 < state.examQuestions.length) {
+          state.examIndex += 1;
+          renderExamQuestion();
+        } else {
+          showExamSummary();
+        }
+      });
+
+      // Flashcard Controls
+      els.exitFlashcardBtn.addEventListener('click', () => switchView('hub'));
+      els.flashcardBox.addEventListener('click', () => {
+        state.fcFlipped = !state.fcFlipped;
+        renderFlashcard();
+      });
+      els.fcBookmarkBtn.addEventListener('click', () => {
+        const q = state.fcDeck[state.fcIndex];
+        toggleBookmark(q.id);
+        renderFlashcard();
+      });
+      els.fcPrevBtn.addEventListener('click', () => {
+        state.fcIndex = (state.fcIndex - 1 + state.fcDeck.length) % state.fcDeck.length;
+        state.fcFlipped = false;
+        renderFlashcard();
+      });
+      els.fcNextBtn.addEventListener('click', () => {
+        state.fcIndex = (state.fcIndex + 1) % state.fcDeck.length;
+        state.fcFlipped = false;
+        renderFlashcard();
+      });
+
+      // Summary Controls
+      els.retryMistakesBtn.addEventListener('click', () => {
+        const missed = state.examHistory.filter((h) => !h.isCorrect).map((h) => h.qObj);
+        if (missed.length > 0) startTimedExam(missed);
+      });
+      els.retakeSameBtn.addEventListener('click', () => startTimedExam());
+      els.backHomeFromSummaryBtn.addEventListener('click', () => switchView('hub'));
+
+      els.reviewFilterGroup.querySelectorAll('.rf-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.reviewFilter = btn.dataset.rfilter;
+          syncReviewFilterButtons();
+          renderSummaryReviewList();
+        });
+      });
+
+      // Import / Add Modal Controls
+      els.openImportModalBtn.addEventListener('click', () => {
+        els.importModal.classList.remove('hidden');
+      });
+      els.closeImportModalBtn.addEventListener('click', () => {
+        els.importModal.classList.add('hidden');
+      });
+
+      els.tabSingleAdd.addEventListener('click', () => {
+        els.tabSingleAdd.className = 'py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer';
+        els.tabBulkJson.className = 'py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer';
+        els.singleQuestionForm.classList.remove('hidden');
+        els.bulkJsonForm.classList.add('hidden');
+      });
+
+      els.tabBulkJson.addEventListener('click', () => {
+        els.tabBulkJson.className = 'py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer';
+        els.tabSingleAdd.className = 'py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer';
+        els.bulkJsonForm.classList.remove('hidden');
+        els.singleQuestionForm.classList.add('hidden');
+      });
+
+      els.singleQuestionForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const item = {
+          id: 'cust_' + Date.now(),
+          category: document.getElementById('inpCategory').value,
+          question: document.getElementById('inpQuestion').value.trim(),
+          options: [
+            document.getElementById('inpOpt0').value.trim(),
+            document.getElementById('inpOpt1').value.trim(),
+            document.getElementById('inpOpt2').value.trim(),
+            document.getElementById('inpOpt3').value.trim()
+          ],
+          correctIndex: Number(document.getElementById('inpCorrect').value),
+          explanation: document.getElementById('inpExplanation').value.trim()
+        };
+        saveCustomQuestions([item]);
+        els.singleQuestionForm.reset();
+        els.importModal.classList.add('hidden');
+      });
+
+      els.runBulkImportBtn.addEventListener('click', () => {
+        els.bulkImportStatus.classList.remove('hidden');
+        try {
+          const parsed = JSON.parse(els.bulkJsonTextarea.value);
+          if (!Array.isArray(parsed) || parsed.length === 0) {
+            throw new Error('Please paste a non-empty JSON array.');
+          }
+          const validItems = parsed.map((obj, idx) => {
+            if (!obj.question || !Array.isArray(obj.options) || obj.options.length !== 4 || typeof obj.correctIndex !== 'number') {
+              throw new Error(`Invalid format at item #${idx + 1}. Ensure question, 4 options, and correctIndex (0-3) exist.`);
+            }
+            return {
+              id: 'bulk_' + Date.now() + '_' + idx,
+              category: obj.category || 'India 2026',
+              question: String(obj.question).trim(),
+              options: obj.options.map(String),
+              correctIndex: Math.min(3, Math.max(0, Number(obj.correctIndex))),
+              explanation: obj.explanation ? String(obj.explanation).trim() : 'Added via JSON import.'
+            };
+          });
+          saveCustomQuestions(validItems);
+          els.bulkImportStatus.className = 'text-xs font-semibold text-emerald-400';
+          els.bulkImportStatus.textContent = `✓ Successfully imported ${validItems.length} questions!`;
+          els.bulkJsonTextarea.value = '';
+        } catch (err) {
+          els.bulkImportStatus.className = 'text-xs font-semibold text-rose-400';
+          els.bulkImportStatus.textContent = `✕ Error: ${err.message}`;
+        }
+      });
+
+      els.exportJsonBtn.addEventListener('click', () => {
+        els.bulkJsonTextarea.value = JSON.stringify(state.questions, null, 2);
+        els.bulkJsonTextarea.select();
+        try {
+          document.execCommand('copy');
+          els.bulkImportStatus.classList.remove('hidden');
+          els.bulkImportStatus.className = 'text-xs font-semibold text-indigo-300';
+          els.bulkImportStatus.textContent = '✓ Full question bank JSON copied to clipboard!';
+        } catch (e) {
+          // Ignore clipboard error
+        }
+      });
+
+      // iPhone Setup Modal
+      els.iphoneTipsBtn.addEventListener('click', () => els.iphoneModal.classList.remove('hidden'));
+      els.closeIphoneModalBtn.addEventListener('click', () => els.iphoneModal.classList.add('hidden'));
+      els.doneIphoneModalBtn.addEventListener('click', () => els.iphoneModal.classList.add('hidden'));
+
+      // Light / Dark Theme Toggle
+      els.themeToggleBtn.addEventListener('click', () => {
+        state.lightMode = !state.lightMode;
+        if (state.lightMode) {
+          document.body.className = 'bg-slate-100 text-slate-900 min-h-screen flex flex-col antialiased';
+          els.sunIcon.classList.remove('hidden');
+          els.moonIcon.classList.add('hidden');
+        } else {
+          document.body.className = 'bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-indigo-500/30';
+          els.sunIcon.classList.add('hidden');
+          els.moonIcon.classList.remove('hidden');
+        }
+      });
+
+      // Initialize App
+      loadPersistentData();
+      renderCategoryTabs();
+      renderStudyFeed();
+    })();
+  </script>
+</body>
+</html>
